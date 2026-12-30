@@ -1,0 +1,60 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    a(href='/events') Back to Academic Events
+
+    h1.page-heading.mt-3= event.eventName
+    p.lead= event.description
+
+    .row.g-3
+      .col-md-8
+        .card
+          .card-body
+            h2.h5 Activity Information
+            dl.row.mb-0
+              dt.col-sm-5 Activity ID
+              dd.col-sm-7= event.eventId
+
+              dt.col-sm-5 Category
+              dd.col-sm-7= event.category
+
+              dt.col-sm-5 Department
+              dd.col-sm-7= event.organizingDepartment
+
+              dt.col-sm-5 Date
+              dd.col-sm-7= event.date
+
+              dt.col-sm-5 Time
+              dd.col-sm-7= event.time
+
+              dt.col-sm-5 Venue
+              dd.col-sm-7= event.venue
+
+              dt.col-sm-5 Coordinator
+              dd.col-sm-7= event.coordinator
+
+              dt.col-sm-5 Capacity
+              dd.col-sm-7= event.maxCapacity
+
+              dt.col-sm-5 Registration deadline
+              dd.col-sm-7= event.registrationDeadline
+
+              dt.col-sm-5 Status
+              dd.col-sm-7
+                if event.registrationStatus === 'Open'
+                  span.badge.bg-success Open
+                else
+                  span.badge.bg-secondary= event.registrationStatus
+
+      .col-md-4
+        .card
+          .card-body
+            h2.h5 Registration
+            if event.registrationStatus === 'Open'
+              p Registration is currently open for this event.
+              a.btn.btn-dark(href='/register') Registration Form
+            else
+              p Registration is currently closed for this event.
+              button.btn.btn-secondary(disabled) Registration Closed

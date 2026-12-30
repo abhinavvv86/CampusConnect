@@ -1,0 +1,77 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    h1.page-heading Manage Academic Events
+
+    h2.h4.mt-4 Add New Event
+
+    form(method='POST', action='/admin/events')
+      .row.g-3
+        .col-md-6
+          label.form-label(for='eventId') Event ID
+          input#eventId.form-control(type='text', name='eventId', required)
+        .col-md-6
+          label.form-label(for='eventName') Event Name
+          input#eventName.form-control(type='text', name='eventName', required)
+        .col-md-6
+          label.form-label(for='category') Category
+          input#category.form-control(type='text', name='category', required)
+        .col-md-6
+          label.form-label(for='organizingDepartment') Department
+          input#organizingDepartment.form-control(type='text', name='organizingDepartment', required)
+        .col-12
+          label.form-label(for='description') Description
+          textarea#description.form-control(name='description', required)
+        .col-md-6
+          label.form-label(for='date') Date
+          input#date.form-control(type='date', name='date', required)
+        .col-md-6
+          label.form-label(for='time') Time
+          input#time.form-control(type='text', name='time', required)
+        .col-md-6
+          label.form-label(for='venue') Venue
+          input#venue.form-control(type='text', name='venue', required)
+        .col-md-6
+          label.form-label(for='coordinator') Coordinator
+          input#coordinator.form-control(type='text', name='coordinator', required)
+        .col-md-6
+          label.form-label(for='maxCapacity') Maximum Capacity
+          input#maxCapacity.form-control(type='number', name='maxCapacity', min='1', required)
+        .col-md-6
+          label.form-label(for='registrationDeadline') Registration Deadline
+          input#registrationDeadline.form-control(type='date', name='registrationDeadline', required)
+        .col-md-6
+          label.form-label(for='registrationStatus') Registration Status
+          select#registrationStatus.form-select(name='registrationStatus')
+            option(value='Open') Open
+            option(value='Closed') Closed
+        .col-12
+          button.btn.btn-dark(type='submit') Add Event
+
+    h2.h4.mt-5 Existing Events
+
+    each event in events
+      .card.mb-3
+        .card-body
+          h3.h5= event.eventName
+          p.small.text-secondary= event.eventId
+
+          form(method='POST', action='/admin/events/' + event.eventId + '/update')
+            .row.g-2
+              .col-md-6
+                label.form-label Event Name
+                input.form-control(type='text', name='eventName', value=event.eventName, required)
+              .col-md-6
+                label.form-label Venue
+                input.form-control(type='text', name='venue', value=event.venue, required)
+              .col-12
+                button.btn.btn-outline-dark.btn-sm(type='submit') Update Event
+
+          form.mt-3(method='POST', action='/admin/events/' + event.eventId + '/status')
+            label.form-label Registration Status
+            select.form-select(name='registrationStatus')
+              option(value='Open', selected=event.registrationStatus === 'Open') Open
+              option(value='Closed', selected=event.registrationStatus === 'Closed') Closed
+            button.btn.btn-dark.btn-sm.mt-2(type='submit') Update Status

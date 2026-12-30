@@ -1,0 +1,49 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    h1.page-heading Student Registration
+
+    .row
+      .col-12.col-lg-8
+        if events && events.some(event => event.registrationStatus === 'Open')
+          p.form-note Select an event that is currently accepting registrations.
+
+          form(aria-describedby='registration-note')
+            p#registration-note.form-note Registration form preview. Submission handling will be added separately.
+
+            .row.g-3
+              .col-md-6
+                label.form-label(for='studentName') Student name
+                input#studentName.form-control(type='text', placeholder='Enter student name', required)
+
+              .col-md-6
+                label.form-label(for='hallTicket') Hall-ticket number
+                input#hallTicket.form-control(type='text', placeholder='Enter hall-ticket number', required)
+
+              .col-md-6
+                label.form-label(for='department') Department
+                select#department.form-select(required)
+                  option(value='') Select department
+                  option(value='CSE') CSE
+                  option(value='IT') IT
+                  option(value='ECE') ECE
+
+              .col-md-6
+                label.form-label(for='email') Email address
+                input#email.form-control(type='email', placeholder='student@example.com', required)
+
+              .col-12
+                label.form-label(for='activity') Academic activity
+                select#activity.form-select(required)
+                  option(value='') Select an event
+                  each event in events
+                    if event.registrationStatus === 'Open'
+                      option(value=event.eventId)= event.eventName + ' (' + event.eventId + ')'
+
+              .col-12.d-flex.gap-2
+                button.btn.btn-dark(type='button' disabled) Register
+                button.btn.btn-outline-dark(type='reset') Reset
+        else
+          .alert.alert-warning No events are currently accepting registrations.
