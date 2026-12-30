@@ -5,7 +5,7 @@ const app = express();
 const PORT = 3000;
 
 const projectRoot = process.env.NETLIFY
-    ? process.cwd()
+    ? path.resolve(__dirname, '../..')
     : __dirname;
 
 app.set('view engine', 'pug');
