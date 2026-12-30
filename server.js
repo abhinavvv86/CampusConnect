@@ -4,13 +4,19 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+const projectRoot = process.env.NETLIFY
+    ? process.cwd()
+    : __dirname;
+
 app.set('view engine', 'pug');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(projectRoot, 'views'));
+
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+
+app.use(express.static(path.join(projectRoot, 'public')));
 
 app.use('/vendor/bootstrap', express.static(
-    path.join(__dirname, 'node_modules', 'bootstrap', 'dist')
+    path.join(projectRoot, 'node_modules', 'bootstrap', 'dist')
 ));
 
 const homeRoutes = require('./routes/homeRoutes');
